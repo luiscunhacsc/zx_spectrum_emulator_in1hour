@@ -3,14 +3,19 @@
 ## Contents
 - `src/z80.h` / `src/z80.c`: Complete Zilog Z80 CPU emulator (all standard & undocumented opcodes, flags, IM 0/1/2, WZ/MEMPTR).
 - `src/ay8912.h`: General Instrument AY-3-8912 3-channel PSG + noise + hardware envelope synthesizer.
-- `src/spectrum.c`: Unified ZX Spectrum 48K & 128K machine implementation with ULA video, 128KB bank-switching (`0x7FFD`), keyboard matrix, `.SNA` snapshot loader, and `.TAP` ROM-trap fast-loader (`0x0556`).
-- `Makefile`: Build script for Linux/macOS/MinGW.
+- `src/spectrum.c`: Unified ZX Spectrum 48K & 128K machine implementation with ULA video, 128KB bank-switching (`0x7FFD`), keyboard matrix, `.SNA` / `.Z80` snapshot loaders, `.TAP` ROM-trap fast-loader (`0x0556`), in-emulator `F5` Program Selector menu, and `F8` ZX Spectrum 128K keyboard reference overlay.
+- `assets/keyboard_128k.bmp`: ZX Spectrum 128K keyboard reference image with PC key mapping guide below.
+- `Makefile` / `build.bat`: Build scripts for Linux/macOS/MinGW (`make`) and Windows MSVC (`build.bat`).
 - `roms/README.txt`: Instructions for placing the copyrighted Sinclair/Amstrad ROM binaries.
 
 ## Building
-Requires a C99 compiler (`gcc` or `clang`) and `SDL2` development libraries:
+On Linux, macOS, or MinGW (`gcc` or `clang` + `SDL2` development libraries):
 ```bash
 make
+```
+On Windows with Visual Studio Build Tools (`cl.exe` + bundled `SDL2.dll`):
+```bat
+build.bat
 ```
 
 ## ROM Files Required
@@ -38,11 +43,13 @@ Place the official 48K and 128K ROM images in the `roms/` directory:
 ```
 
 ## Controls
-- **F5**: Rewind `.TAP` tape to start
+- **F5**: Open the **Select Program** menu (browse folders and run `.TAP`, `.SNA`, or `.Z80` programs immediately)
+- **F8**: Toggle the **ZX Spectrum 128K Keyboard Reference** overlay (with `CAPS Shift`, `SYMBOL Shift`, and `Extended Shift` key guide)
 - **F11**: Hardware Reset
 - **F12**: Quit the emulator
-- **Arrow Keys / Backspace**: Mapped to `CAPS SHIFT` + `5/6/7/8/0`
-- **Left/Right Ctrl**: `SYMBOL SHIFT`
 - **Left/Right Shift**: `CAPS SHIFT`
+- **Left/Right Ctrl**: `SYMBOL SHIFT`
+- **Shift + Ctrl** *(or **Tab**)*: `EXTENDED SHIFT` (`EXTEND MODE`)
+- **Arrow Keys / Backspace**: Mapped to `CAPS SHIFT` + `5/6/7/8/0`
 
 The emulator runs fullscreen inside a CRT-style television frame with scanlines.
